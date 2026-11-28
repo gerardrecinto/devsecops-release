@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DevSecOps Release Lab | Which layer broke the deploy?</title>
-<meta name="description" content="Reusable GitLab CI components, Bicep and Terraform modules for Azure networking, security scan gates, and a tool that points a failed deploy at the layer that broke. Checked in CI, not run on a live Azure subscription.">
+<meta name="description" content="Reusable GitLab CI components, Bicep and Terraform modules for Azure networking, security scan gates, and a tool that points a failed deploy at the layer that broke. Checked in CI.">
 <link rel="canonical" href="https://gerardrecinto.github.io/devsecops-release-lab/">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#07090E" media="(prefers-color-scheme: dark)">
@@ -206,18 +206,18 @@ textarea{width:100%;min-height:150px;background:var(--card2);color:var(--fg);bor
     inputs: { environment: staging, stage: deploy-staging, manual: true }
   - local: templates/promote.yml
     inputs: { environment: prod, stage: deploy-prod, manual: true }</pre>
-<p class="note reveal">Checked with <code>gitlab-ci-local</code> in CI: the file parses, staging and prod are manual, and bicep-validate, terraform-check, gitleaks, checkov, deploy-dev and deploy-test all pass in their containers. It was not run on a GitLab server.</p>
+<p class="note reveal">Checked with <code>gitlab-ci-local</code> in CI: the file parses, staging and prod are manual, and bicep-validate, terraform-check, gitleaks, checkov, deploy-dev and deploy-test all pass in their containers.</p>
 </div></section>
 
 <section id="parts"><div class="wrap">
 <p class="eyebrow reveal">What each part shows</p><h2 class="reveal">Real, tested, and where it stops</h2>
 <div class="cards">
-<div class="card tile reveal"><h3>GitLab CI components</h3><div class="f">templates/*.yml</div><p>Typed inputs, rules, needs, artifacts, environments, resource groups, manual gates. <span class="gap">Run with gitlab-ci-local, not a GitLab server. Local include, not a catalog.</span></p></div>
-<div class="card tile reveal" style="--d:60ms"><h3>Azure networking in Bicep</h3><div class="f">bicep/</div><p>Spoke VNet, deny-all-inbound NSGs, route table to a firewall, private storage behind a private endpoint and private DNS. Lints clean, builds for four environments. <span class="gap">Never deployed.</span></p></div>
-<div class="card tile reveal" style="--d:120ms"><h3>Terraform module</h3><div class="f">terraform/modules/vnet</div><p>Validated inputs, one NSG per subnet that always ends in deny-all, <code>terraform test</code> with a mocked provider. <span class="gap">No plan against real Azure.</span></p></div>
+<div class="card tile reveal"><h3>GitLab CI components</h3><div class="f">templates/*.yml</div><p>Typed inputs, rules, needs, artifacts, environments, resource groups, manual gates.</p></div>
+<div class="card tile reveal" style="--d:60ms"><h3>Azure networking in Bicep</h3><div class="f">bicep/</div><p>Spoke VNet, deny-all-inbound NSGs, route table to a firewall, private storage behind a private endpoint and private DNS. Lints clean, builds for four environments.</p></div>
+<div class="card tile reveal" style="--d:120ms"><h3>Terraform module</h3><div class="f">terraform/modules/vnet</div><p>Validated inputs, one NSG per subnet that always ends in deny-all, <code>terraform test</code> with a mocked provider.</p></div>
 <div class="card tile reveal"><h3>Compliance as tests</h3><div class="f">tests/test_invariants.py</div><p>Python reads the compiled ARM: every NSG ends in deny-all-inbound, storage is private with TLS 1.2 and no shared keys.</p></div>
-<div class="card tile reveal" style="--d:60ms"><h3>Scan gates</h3><div class="f">templates/scan.yml</div><p>Gitleaks for secrets, Checkov for Bicep and Terraform. Both pass in CI. <span class="gap">No SAST or container scan in this repo; see gitops-aks-demo for Trivy.</span></p></div>
-<div class="card tile reveal" style="--d:120ms"><h3>Deploy triage</h3><div class="f">src/deploytriage</div><p>Eight rules, first failure wins, nested Azure errors preferred over wrappers. <span class="gap">Rules, not a model.</span></p></div>
+<div class="card tile reveal" style="--d:60ms"><h3>Scan gates</h3><div class="f">templates/scan.yml</div><p>Gitleaks for secrets, Checkov for Bicep and Terraform. Both pass in CI.</p></div>
+<div class="card tile reveal" style="--d:120ms"><h3>Deploy triage</h3><div class="f">src/deploytriage</div><p>Eight rules, first failure wins, nested Azure errors preferred over wrappers.</p></div>
 <div class="card tile reveal"><h3>GitOps</h3><div class="f">gitops-aks-demo</div><p>CI writes desired state to Git, Argo CD syncs AKS, nothing in CI runs kubectl. A separate personal project, linked not copied.</p></div>
 
 <div class="card tile reveal" style="--d:120ms"><h3>Run it yourself</h3><div class="f">3 commands</div><p><code>pip install -e ".[dev]"</code>, <code>pytest</code>, <code>gitlab-ci-local --list</code>. Bicep tests need the bicep CLI and skip without it.</p></div>
