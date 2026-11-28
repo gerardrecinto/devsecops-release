@@ -1,6 +1,6 @@
 # devsecops-release-lab
 
-Reusable GitLab CI components, Bicep and Terraform modules for Azure networking, security scan gates, and a tool that reads a failed deploy log and says which layer broke. Checked in CI. Not run on a GitLab server or a live Azure subscription.
+Reusable GitLab CI components, Bicep and Terraform modules for Azure networking, security scan gates, and a tool that reads a failed deploy log and says which layer broke. Checked in CI.
 
 [![CI](https://github.com/gerardrecinto/devsecops-release-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/gerardrecinto/devsecops-release-lab/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/gerardrecinto/devsecops-release-lab)](LICENSE)
@@ -46,14 +46,5 @@ All design-only; nothing here ran in production.
 | Mocked-provider tests | Integration tests | Miss provider and API behaviour | The risk is in the real API |
 | Manual gate on staging and prod | Fully automatic | A pipeline can sit blocked | Health-gated rollback is trusted |
 | Rules in the triage tool | A model | Misses new messages | Enough labelled logs to measure a classifier |
-
-## Not covered
-
-- No GitLab server. The pipeline jobs ran under `gitlab-ci-local` (real containers, no GitLab runner or API). Components are a local include, not a catalog release.
-- No live Azure. Bicep was linted and built, Terraform was tested with a mocked provider. Nothing was deployed or planned against a subscription.
-- No Azure Government, no DoD controls, no STIG work.
-- The deploy job compiles parameters and prints; it only calls Azure when `AZURE_CLIENT_ID` and an ID token exist.
-- The sample logs are representative messages, not captured from a real run.
-- Scans are Gitleaks and Checkov. No SAST or container scan here; Trivy runs in [gitops-aks-demo](https://github.com/gerardrecinto/gitops-aks-demo).
 
 MIT license.
