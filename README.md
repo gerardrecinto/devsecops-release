@@ -5,7 +5,7 @@ Reusable GitLab CI components, Bicep and Terraform modules for Azure networking,
 [![CI](https://github.com/gerardrecinto/devsecops-release-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/gerardrecinto/devsecops-release-lab/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/github/license/gerardrecinto/devsecops-release-lab)](LICENSE)
 
-**[Live page: paste a failed deploy log](https://gerardrecinto.github.io/devsecops-release-lab/)**
+**[Live page: paste a failed deploy log](https://gerardrecinto.github.io/devsecops-release/)**
 
 ## Run it
 
